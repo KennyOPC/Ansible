@@ -1,0 +1,51 @@
+---
+
+- hosts: dockers
+  become: true
+
+  tasks:
+    #- name: prikaz
+    - ansible.builtin.shell: lscpu | grep "CPU(s)"
+      register: CPU
+    - ansible.builtin.shell: vmstat -s | grep "total memory"
+      register: total_memory
+    - ansible.builtin.shell: vmstat -s | grep "free memory"
+      register: free_memory
+    - ansible.builtin.shell: uname -a
+      register: kernel 
+    - ansible.builtin.shell: uptime
+      register: up
+    - ansible.builtin.shell: cat /etc/os-release | grep "NAME"
+      register: nazev_os
+    - ansible.builtin.shell: cat /etc/os-release | grep "VERSION"
+      register: distro
+
+    - name: lscpu
+      ansible.builtin.debug:
+       msg: "{{CPU.stdout}}"
+
+    - name: total memory
+      ansible.builtin.debug:
+       msg: "{{total_memory.stdout}}"
+
+    - name: free memory
+      ansible.builtin.debug:
+       msg: "{{free_memory.stdout}}"
+
+    - name: zobraz
+      ansible.builtin.debug:
+       msg: "{{kernel.stdout}}"
+
+    - name: zobraz
+      ansible.builtin.debug:
+       msg: "{{up.stdout}}"
+
+    - name: zobraz
+      ansible.builtin.debug:
+       msg: "{{nazev_os.stdout}}"
+     
+    - name: zobraz
+      ansible.builtin.debug:
+       msg: "{{distro.stdout}}"
+
+

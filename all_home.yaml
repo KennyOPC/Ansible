@@ -1,0 +1,13 @@
+---
+- hosts: all
+  become: true
+
+  tasks: 
+    - name: prikaz 
+      ansible.builtin.shell: df -h
+      register: vystup 
+    
+    - name: zobraz
+      ansible.builtin.debug: 
+       msg: "{{vystup}}"
+   

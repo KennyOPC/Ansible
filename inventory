@@ -1,0 +1,20 @@
+[servers:children]
+webservers
+dbservers
+fileservers
+
+[webservers]
+ansible1
+
+[dbservers]
+ansible2
+
+[fileservers]
+ansible3
+
+[dockers]
+10.2.20.52 ansible_port=2010 ansible_user=root ansible_password=abcd1234
+10.2.20.52 ansible_port=2012 ansible_user=root ansible_password=abcd1234
+10.2.20.52 ansible_port=2014 ansible_user=root ansible_password=abcd1234
+10.2.20.52 ansible_port=2016 ansible_user=root ansible_password=abcd1234
+10.2.20.52 ansible_port=2018 ansible_user=root ansible_password=abcd1234

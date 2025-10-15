@@ -1,0 +1,25 @@
+---
+
+- hosts: all
+  become: true
+  vars_prompt:
+    - name: "name"
+      prompt: "jmeno"
+      private: false
+    - name: "UID"
+      prompt: "cislo"
+      private: false
+    - name: "password"
+      prompt: "password"
+      private: true
+  vars:
+     to_be_created: false
+  tasks:
+    - name: Create a user 'prompt user with home direcory'
+      ansible.builtin.user:
+       name: "{{ name }}"
+       name: "{{ UID }}"
+       name: "{{ password }}"
+       create_home: yes
+       shell: /bin/bash
+      when: to_be_created

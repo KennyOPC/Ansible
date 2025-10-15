@@ -1,0 +1,14 @@
+---
+- hosts: servers
+  become: true
+  vars:
+    etc_hosts_src: files/hosts
+    etc_hosts_dest: /etc/hosts
+  tasks:
+   - name: Copy file with owner and permissions
+     ansible.builtin.copy:
+      src: "{{ etc_hosts_src }}"
+      dest: "{{ etc_hosts_dest }}"
+      owner: root
+      group: root
+      mode: '0644'

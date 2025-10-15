@@ -1,0 +1,10 @@
+---
+- name: vytvoreni uzivatele
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    shell: "{{ item.shell }}" 
+    uid: "{{ item.uid }}"
+    comment: "{{ item.comment }}"
+    create_home: yes
+    state: present
+  with_items: "{{ names }}"

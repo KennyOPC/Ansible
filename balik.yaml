@@ -1,0 +1,10 @@
+---
+- hosts: fileservers
+  become: true
+  vars: 
+    balik: htop
+  tasks: 
+    - name: Install balik
+      ansible.builtin.dnf:
+        name: "{{ balik }}"
+        state: present

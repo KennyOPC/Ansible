@@ -1,0 +1,27 @@
+--- 
+
+    names: 
+      - name: karel
+        shell: /bin/bash
+        uid: 1324
+        comment: nejvetsi borec
+      - name: pepa
+        shell: /sbin/nologin
+        uid: 2345
+        comment: porad zapomina
+      - name: honza
+        shell: /bin/sh
+        uid: 3456
+        comment: nic neumi
+      - name: jarek 
+        shell: /bin/true
+        uid: 4567
+        comment: nechodi do prace
+      - name: jakub
+        shell: /bin/false
+        uid: 5678
+        comment: na vyhozeni
+      - name: chlupac
+        shell: /bin/false
+        uid: 6789
+        comment: na role 
