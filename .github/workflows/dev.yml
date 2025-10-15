@@ -34,7 +34,7 @@ jobs:
 
       # Runs a single command using the runners shell
       - name: Run ansbile 
-        run: ansible-playbook balik.yaml
+        run: chmod 600 ansible.key ; ansible-playbook balik.yaml
 
       # Runs a set of commands using the runners shell
       # - name: Run deployment
